@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANBAS - Shop</title>
+    <meta name="description" content="Browse the ZANBAS shop: filter by category, price, brand and rating, and add your favourites to the cart.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d6a23a%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
+
+    <!-- Keep the main stylesheet from the original ZANBAS project -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Shop page styles -->
+    <link rel="stylesheet" href="css/shop.css">
+
+    <!-- Existing team JavaScript (theme toggle, etc.) -->
+    <script src="js/script.js" defer></script>
+    <script src="js/shop.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR: same structure/classes as the original Home Page -->
+    <header class="header" id="home">
+        <nav class="navbar">
+            <a href="index.html" class="logo">ZANBAS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="shop-active">Shop</a></li>
+                <li><a href="index.html#categories">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" aria-label="Toggle theme">☾</button>
+                <a href="login.html" class="login-link">Login</a>
+                <a href="cart.html" class="cart-link">Cart (<span class="nav-cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="market-shop">
+
+        <!-- SHOP HERO -->
+        <section class="shop-hero">
+            <div class="shop-hero-content">
+                <span class="shop-eyebrow">DISCOVER ZANBAS</span>
+                <h1>Find Something You Love</h1>
+                <p>
+                    Explore our collection of electronics, watches, shoes,
+                    and home essentials — all in one place.
+                </p>
+                <div class="shop-breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Shop</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORY SHORTCUTS -->
+        <section class="shop-categories" id="shop-categories">
+            <div class="shop-section-heading">
+                <span class="shop-section-label">EXPLORE OUR STORE</span>
+                <h2>Shop By Category</h2>
+                <p>Discover the collections made for your everyday life.</p>
+            </div>
+
+            <div class="shop-category-grid">
+                <a class="shop-category-card" href="#products" data-filter-category="electronics">
+                    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=700" alt="Electronics">
+                    <span class="category-overlay"></span>
+                    <h3>Electronics</h3>
+                    <span class="category-arrow">Explore collection →</span>
+                </a>
+
+                <a class="shop-category-card" href="#products" data-filter-category="watches">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Watches">
+                    <span class="category-overlay"></span>
+                    <h3>Watches</h3>
+                    <span class="category-arrow">Explore collection →</span>
+                </a>
+
+                <a class="shop-category-card" href="#products" data-filter-category="shoes">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Shoes">
+                    <span class="category-overlay"></span>
+                    <h3>Shoes</h3>
+                    <span class="category-arrow">Explore collection →</span>
+                </a>
+
+                <a class="shop-category-card" href="#products" data-filter-category="home-living">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700" alt="Home and Living">
+                    <span class="category-overlay"></span>
+                    <h3>Home &amp; Living</h3>
+                    <span class="category-arrow">Explore collection →</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="shop-products-section" id="products">
+            <div class="shop-products-heading">
+                <div>
+                    <span class="shop-section-label">THE ZANBAS EDIT</span>
+                    <h2 id="collection-title">Explore All Products</h2>
+                    <p>Thoughtfully selected products for every part of your life.</p>
+                </div>
+
+                <label class="shop-search">
+                    <span class="visually-hidden">Search products</span>
+                    <span class="search-symbol" aria-hidden="true">⌕</span>
+                    <input type="search" id="product-search" placeholder="Search products...">
+                </label>
+            </div>
+
+            <div class="shop-layout">
+
+                <!-- SIDEBAR FILTERS -->
+                <aside class="shop-sidebar" aria-label="Product filters">
+                    <div class="sidebar-title-row">
+                        <h3>Filters</h3>
+                        <button type="button" class="clear-filters">Clear all</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Categories</h4>
+                        <label><input type="checkbox" name="category" value="electronics">
+                            <span>Electronics</span></label>
+                        <label><input type="checkbox" name="category" value="watches"> <span>Watches</span></label>
+                        <label><input type="checkbox" name="category" value="shoes"> <span>Shoes</span></label>
+                        <label><input type="checkbox" name="category" value="home-living"> <span>Home &amp;
+                                Living</span></label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <label><input type="radio" name="price" value="under-50"> <span>Under $50</span></label>
+                        <label><input type="radio" name="price" value="50-150"> <span>$50 – $150</span></label>
+                        <label><input type="radio" name="price" value="150-500"> <span>$150 – $500</span></label>
+                        <label><input type="radio" name="price" value="over-500"> <span>Above $500</span></label>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Brands</h4>
+                        <label><input type="checkbox" name="brand" value="apple"> <span>Apple</span></label>
+                        <label><input type="checkbox" name="brand" value="samsung"> <span>Samsung</span></label>
+                        <label><input type="checkbox" name="brand" value="nike"> <span>Nike</span></label>
+                        <label><input type="checkbox" name="brand" value="adidas"> <span>Adidas</span></label>
+                        <label><input type="checkbox" name="brand" value="other"> <span>Other brands</span></label>
+                    </div>
+
+                    <div class="filter-group filter-group-last">
+                        <h4>Customer Rating</h4>
+                        <label><input type="radio" name="rating" value="4"> <span class="filter-stars">★★★★★</span>
+                            <span class="rating-copy">&amp; up</span></label>
+                        <label><input type="radio" name="rating" value="3"> <span class="filter-stars">★★★★☆</span>
+                            <span class="rating-copy">&amp; up</span></label>
+                    </div>
+                </aside>
+
+                <!-- PRODUCT GRID -->
+                <div class="shop-products-content">
+                    <div class="products-toolbar">
+                        <p id="products-count">Showing <strong>8 products</strong></p>
+                        <label class="sort-control">
+                            <span>Sort by</span>
+                            <select id="sort-by">
+                                <option value="featured">Featured</option>
+                                <option value="low-to-high">Price: low to high</option>
+                                <option value="high-to-low">Price: high to low</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="shop-product-grid">
+
+                        <article class="shop-product-card" data-id="wireless-headphones" data-category="electronics"
+                            data-brand="other" data-rating="5" data-order="1">
+                            <a class="shop-product-image" href="product.html?id=wireless-headphones" aria-label="View wireless headphones">
+                                <span class="product-tag">BESTSELLER</span>
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
+                                    alt="Wireless headphones">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add headphones to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">ELECTRONICS</span>
+                                <h3>Wireless Headphones</h3>
+                                <div class="product-rating"><span>★★★★★</span> <small>(48)</small></div>
+                                <div class="product-card-bottom"><strong>$89.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="classic-wrist-watch" data-category="watches"
+                            data-brand="other" data-rating="5" data-order="2">
+                            <a class="shop-product-image" href="product.html?id=classic-wrist-watch" aria-label="View classic wrist watch">
+                                <span class="product-tag">NEW</span>
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+                                    alt="Classic wrist watch">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add watch to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">WATCHES</span>
+                                <h3>Classic Wrist Watch</h3>
+                                <div class="product-rating"><span>★★★★★</span> <small>(32)</small></div>
+                                <div class="product-card-bottom"><strong>$120.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="sport-sneakers" data-category="shoes"
+                            data-brand="nike" data-rating="5" data-order="3">
+                            <a class="shop-product-image" href="product.html?id=sport-sneakers" aria-label="View sport sneakers">
+                                <span class="product-tag">POPULAR</span>
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+                                    alt="Red sport sneakers">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add shoes to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">SHOES</span>
+                                <h3>Sport Sneakers</h3>
+                                <div class="product-rating"><span>★★★★★</span> <small>(56)</small></div>
+                                <div class="product-card-bottom"><strong>$75.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="modern-accent-chair" data-category="home-living"
+                            data-brand="other" data-rating="4" data-order="4">
+                            <a class="shop-product-image" href="product.html?id=modern-accent-chair" aria-label="View modern home chair">
+                                <img src="images/modern-accent-chair.jpg" alt="Modern cream accent chair and ottoman">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add chair to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">HOME &amp; LIVING</span>
+                                <h3>Modern Accent Chair</h3>
+                                <div class="product-rating"><span>★★★★☆</span> <small>(21)</small></div>
+                                <div class="product-card-bottom"><strong>$210.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="modern-smartphone" data-category="electronics"
+                            data-brand="samsung" data-rating="5" data-order="5">
+                            <a class="shop-product-image" href="product.html?id=modern-smartphone" aria-label="View smartphone">
+                                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700"
+                                    alt="Modern smartphone">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add smartphone to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">ELECTRONICS</span>
+                                <h3>Modern Smartphone</h3>
+                                <div class="product-rating"><span>★★★★★</span> <small>(64)</small></div>
+                                <div class="product-card-bottom"><strong>$699.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="minimalist-watch" data-category="watches"
+                            data-brand="other" data-rating="4" data-order="6">
+                            <a class="shop-product-image" href="product.html?id=minimalist-watch" aria-label="View minimalist watch">
+                                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=700"
+                                    alt="Minimalist wrist watch">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add watch to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">WATCHES</span>
+                                <h3>Minimalist Watch</h3>
+                                <div class="product-rating"><span>★★★★☆</span> <small>(19)</small></div>
+                                <div class="product-card-bottom"><strong>$95.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="everyday-sneakers" data-category="shoes"
+                            data-brand="adidas" data-rating="4" data-order="7">
+                            <a class="shop-product-image" href="product.html?id=everyday-sneakers" aria-label="View casual sneakers">
+                                <img src="images/black-sneaker.jpg" alt="Black modern sport sneaker">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add shoes to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">SHOES</span>
+                                <h3>Everyday Sneakers</h3>
+                                <div class="product-rating"><span>★★★★☆</span> <small>(27)</small></div>
+                                <div class="product-card-bottom"><strong>$68.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                        <article class="shop-product-card" data-id="living-room-decor" data-category="home-living"
+                            data-brand="other" data-rating="5" data-order="8">
+                            <a class="shop-product-image" href="product.html?id=living-room-decor" aria-label="View home decor">
+                                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700"
+                                    alt="Home living interior decor">
+                                <button class="product-wishlist" type="button"
+                                    aria-label="Add decor to wishlist">♡</button>
+                            </a>
+                            <div class="shop-product-info">
+                                <span class="product-type">HOME &amp; LIVING</span>
+                                <h3>Living Room Decor</h3>
+                                <div class="product-rating"><span>★★★★★</span> <small>(15)</small></div>
+                                <div class="product-card-bottom"><strong>$145.00</strong><button type="button"
+                                        class="add-to-cart">Add to cart</button></div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="shop-newsletter">
+            <span class="shop-section-label">THE ZANBAS NEWSLETTER</span>
+            <h2>A Little Something For Your Inbox</h2>
+            <p>Get updates on new arrivals, special offers and inspiration for your next find.</p>
+            <form class="shop-newsletter-form" novalidate>
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <input type="email" id="newsletter-email" placeholder="Enter your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: same structure/classes as the original Home Page -->
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    ZANBAS
+                </a>
+
+                <p>
+                    Your everyday marketplace for quality products,
+                    great value and a smoother shopping experience.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#categories">Browse Categories</a>
+                <a href="#home">Back to Top</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Customer Service</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="about.html#faq">FAQs</a>
+                <a href="about.html#shipping">Shipping &amp; Returns</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Info</h3>
+
+                <p>☎ 0123456789</p>
+                <p>✉ zanbas@gmail.com</p>
+                <p>⌖ Alexandria, Egypt</p>
+                <p>Hours: Saturday - Thursday</p>
+                <p>9:00 AM - 6:00 PM</p>
+
+            </div>
+
+
+            <div class="footer-email">
+
+                <h3>Email Us</h3>
+
+                <p>support@zanbas.com</p>
+                <p>info@zanbas.com</p>
+
+                <p>
+                    We are happy to help with orders,
+                    products and general questions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 ZANBAS. All Rights Reserved.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

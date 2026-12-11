@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANBAS - Cart & Payment</title>
+    <meta name="description" content="Review your ZANBAS shopping cart, apply a discount code and check out securely.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d6a23a%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <script src="js/script.js" defer></script>
+    <script src="js/cart.js" defer></script>
+</head>
+<body>
+    <header class="header" id="home">
+        <nav class="navbar">
+            <a href="index.html" class="logo">ZANBAS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="index.html#categories">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" aria-label="Toggle theme">☾</button>
+                <a href="login.html" class="login-link">Login</a>
+                <a href="cart.html" class="cart-link cart-active" aria-current="page">Cart (<span id="nav-cart-count" class="nav-cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="market-cart">
+        <section class="cart-hero">
+            <div>
+                <span class="cart-eyebrow">YOUR MARKETPLACE</span>
+                <h1>Shopping Cart</h1>
+                <p>Review your items, update quantities and continue to secure checkout.</p>
+                <div class="cart-breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <a href="shop.html">Shop</a>
+                    <span>/</span>
+                    <span>Cart</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cart-page-section">
+            <div class="cart-progress" aria-label="Checkout progress">
+                <div class="progress-step active"><span>1</span><b>Shopping Cart</b></div>
+                <i></i>
+                <div class="progress-step"><span>2</span><b>Payment Details</b></div>
+                <i></i>
+                <div class="progress-step"><span>3</span><b>Confirmation</b></div>
+            </div>
+
+            <div class="cart-layout">
+                <section class="cart-items-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="cart-section-label">YOUR SELECTION</span>
+                            <h2>Cart Items <span id="cart-items-count">(0)</span></h2>
+                        </div>
+                        <a class="continue-shopping" href="shop.html">← Continue Shopping</a>
+                    </div>
+
+                    <div class="cart-table-head">
+                        <span>PRODUCT</span>
+                        <span>PRICE</span>
+                        <span>QUANTITY</span>
+                        <span>TOTAL</span>
+                    </div>
+
+                    <div id="cart-items" class="cart-items" aria-live="polite"></div>
+
+                    <div id="empty-cart" class="empty-cart" hidden>
+                        <div class="empty-cart-icon">🛍</div>
+                        <h3>Your cart is waiting</h3>
+                        <p>You haven't added anything yet. Explore ZANBAS and find something you love.</p>
+                        <a href="shop.html" class="cart-primary-button">Explore Products</a>
+                    </div>
+
+                    <div class="cart-note">
+                        <span>🔒</span>
+                        <p>Your cart is saved in this browser. You can return later and continue shopping.</p>
+                    </div>
+                </section>
+
+                <aside class="order-summary">
+                    <span class="cart-section-label">ORDER OVERVIEW</span>
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">$0.00</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Shipping</span>
+                        <strong id="shipping">$0.00</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Tax (5%)</span>
+                        <strong id="tax">$0.00</strong>
+                    </div>
+
+                    <div class="coupon-area">
+                        <label for="coupon-code">Discount code</label>
+                        <div class="coupon-row">
+                            <input type="text" id="coupon-code" placeholder="Enter code">
+                            <button type="button" id="apply-coupon">Apply</button>
+                        </div>
+                        <small id="coupon-message" aria-live="polite">
+                            Try MARKET10 for 10% off your subtotal.
+                        </small>
+                        <button type="button" id="remove-coupon" class="remove-coupon" hidden>Remove discount</button>
+                    </div>
+
+                    <div class="summary-line discount-line" id="discount-line" hidden>
+                        <span>Discount</span>
+                        <strong id="discount">-$0.00</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong id="grand-total">$0.00</strong>
+                    </div>
+
+                    <button type="button" id="checkout-button" class="cart-primary-button" disabled>
+                        Proceed to Checkout <span>→</span>
+                    </button>
+                    <a href="checkout.html" id="full-checkout-link" class="checkout-page-link" aria-disabled="true" tabindex="-1">
+                        Open the dedicated checkout page
+                    </a>
+
+                    <div class="secure-note">
+                        <span>▣</span> Secure checkout experience
+                    </div>
+
+                    <div class="payment-methods">
+                        <span>WE ACCEPT</span>
+                        <b>VISA</b>
+                        <b>Mastercard</b>
+                        <b>PayPal</b>
+                    </div>
+                </aside>
+            </div>
+
+            <section class="checkout-section" id="checkout-section" hidden>
+                <div class="checkout-heading">
+                    <span class="cart-section-label">ALMOST THERE</span>
+                    <h2>Payment & Delivery Details</h2>
+                    <p>Enter your details below to complete your demo order.</p>
+                </div>
+
+                <div class="checkout-layout">
+                    <form id="payment-form" class="payment-form" novalidate>
+
+                        <div class="form-block">
+                            <h3><span>01</span> Contact Information</h3>
+
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="customer-name">Full Name *</label>
+                                    <input id="customer-name" name="customerName" type="text"
+                                           placeholder="Your full name" required minlength="3">
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="customer-email">Email Address *</label>
+                                    <input id="customer-email" name="email" type="email"
+                                           placeholder="name@example.com" required>
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="customer-phone">Phone Number *</label>
+                                    <input id="customer-phone" name="phone" type="tel"
+                                           placeholder="01XXXXXXXXX" required>
+                                    <small class="field-error"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-block">
+                            <h3><span>02</span> Delivery Address</h3>
+
+                            <div class="form-grid">
+                                <div class="field field-full">
+                                    <label for="customer-address">Street Address *</label>
+                                    <input id="customer-address" name="address" type="text"
+                                           placeholder="Street name, building, apartment" required>
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="customer-city">City *</label>
+                                    <input id="customer-city" name="city" type="text"
+                                           placeholder="City" required>
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="customer-postal">Postal Code</label>
+                                    <input id="customer-postal" name="postal" type="text"
+                                           placeholder="Postal code">
+                                </div>
+
+                                <div class="field field-full">
+                                    <label for="order-notes">Order Notes (Optional)</label>
+                                    <textarea id="order-notes" name="notes" rows="3"
+                                              placeholder="Any delivery instructions?"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-block">
+                            <h3><span>03</span> Payment Method</h3>
+
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod"
+                                           value="Cash on Delivery" checked>
+                                    <span class="fake-radio"></span>
+                                    <span>
+                                        <b>Cash on Delivery</b>
+                                        <small>Pay when your order arrives.</small>
+                                    </span>
+                                    <strong>COD</strong>
+                                </label>
+
+                                <label class="payment-option">
+                                    <input type="radio" name="paymentMethod"
+                                           value="Card (Demo)">
+                                    <span class="fake-radio"></span>
+                                    <span>
+                                        <b>Credit / Debit Card (Demo)</b>
+                                        <small>Demo interface only — no real payment is processed.</small>
+                                    </span>
+                                    <strong>▣</strong>
+                                </label>
+                            </div>
+
+                            <div id="card-fields" class="form-grid card-fields" hidden>
+                                <div class="field field-full">
+                                    <label for="card-name">Name on Card *</label>
+                                    <input id="card-name" type="text" autocomplete="cc-name"
+                                           placeholder="Cardholder name">
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field field-full">
+                                    <label for="card-number">Card Number *</label>
+                                    <input id="card-number" type="text" inputmode="numeric"
+                                           maxlength="19" autocomplete="cc-number"
+                                           placeholder="1234 5678 9012 3456">
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="card-expiry">Expiry Date *</label>
+                                    <input id="card-expiry" type="text" maxlength="5"
+                                           placeholder="MM/YY">
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <div class="field">
+                                    <label for="card-cvv">CVV *</label>
+                                    <input id="card-cvv" type="password" inputmode="numeric"
+                                           maxlength="4" placeholder="123">
+                                    <small class="field-error"></small>
+                                </div>
+
+                                <p class="demo-warning field-full">
+                                    Demo only: never enter real card information.
+                                    Use fictional test details for your project demonstration.
+                                </p>
+                            </div>
+                        </div>
+
+                        <label class="terms-check">
+                            <input type="checkbox" id="agree-terms" required>
+                            <span>I confirm that my delivery details are correct.</span>
+                        </label>
+
+                        <p id="form-message" class="form-message" role="alert"></p>
+
+                        <button class="cart-primary-button place-order-button" type="submit">
+                            Place Demo Order <span>→</span>
+                        </button>
+                    </form>
+
+                    <aside class="checkout-summary">
+                        <h3>Your Order</h3>
+
+                        <div id="checkout-mini-items" class="checkout-mini-items"></div>
+
+                        <div class="summary-line">
+                            <span>Subtotal</span>
+                            <strong id="checkout-subtotal">$0.00</strong>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Shipping</span>
+                            <strong id="checkout-shipping">$0.00</strong>
+                        </div>
+
+                        <div class="summary-line">
+                            <span>Tax</span>
+                            <strong id="checkout-tax">$0.00</strong>
+                        </div>
+
+                        <div class="summary-line discount-line" id="checkout-discount-line" hidden>
+                            <span>Discount</span>
+                            <strong id="checkout-discount">-$0.00</strong>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <strong id="checkout-total">$0.00</strong>
+                        </div>
+
+                        <p class="checkout-assurance">✓ Free shipping on orders of $150 or more</p>
+                        <p class="checkout-assurance">✓ Easy returns and customer support</p>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="order-success" class="order-success" hidden aria-live="polite">
+                <div class="success-mark">✓</div>
+                <span class="cart-section-label">ORDER RECEIVED</span>
+                <h2>Thank You For Shopping With ZANBAS!</h2>
+                <p>Your demo order has been placed successfully.</p>
+                <p class="order-number">
+                    Order reference: <strong id="order-reference"></strong>
+                </p>
+                <a href="shop.html" class="cart-primary-button">Continue Shopping</a>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">ZANBAS</a>
+                <p>Your everyday marketplace for quality products, great value and a smoother shopping experience.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#categories">Browse Categories</a>
+                <a href="#home">Back to Top</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Customer Service</h3>
+                <a href="contact.html">Contact Us</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="contact.html">FAQs</a>
+                <a href="about.html#shipping">Shipping &amp; Returns</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p>☎ 010 0000 0000</p>
+                <p>✉ zanbas@gmail.com</p>
+                <p>⌖ Alexandria, Egypt</p>
+                <p>Hours: Saturday - Thursday</p>
+                <p>9:00 AM - 6:00 PM</p>
+            </div>
+
+            <div class="footer-email">
+                <h3>Email Us</h3>
+                <p>support@zanbas.com</p>
+                <p>info@zanbas.com</p>
+                <p>We are happy to help with orders, products and general questions.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ZANBAS. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

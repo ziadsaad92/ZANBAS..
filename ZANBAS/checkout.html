@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANBAS - Checkout & Payment</title>
+    <meta name="description" content="Complete your ZANBAS order with a fast and secure demo checkout.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d6a23a%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script src="js/script.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+</head>
+
+<body>
+
+    <header class="checkout-header">
+        <a href="index.html" class="logo">ZANBAS</a>
+
+        <nav class="header-links">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="cart.html" class="cart-link">Cart (<span class="nav-cart-count">0</span>)</a>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="checkout-theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
+        <span class="secure-label">🔒 Secure Checkout</span>
+    </header>
+
+
+    <main class="checkout-container">
+
+        <section class="page-heading">
+            <p class="eyebrow">ALMOST THERE</p>
+            <h1>Checkout</h1>
+            <p>Complete your information and choose your preferred payment method.</p>
+
+            <div class="checkout-steps">
+                <div class="step completed">
+                    <span>✓</span>
+                    <p>Shopping Cart</p>
+                </div>
+
+                <div class="step active">
+                    <span>2</span>
+                    <p>Payment Details</p>
+                </div>
+
+                <div class="step">
+                    <span>3</span>
+                    <p>Confirmation</p>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="checkout-content">
+
+            <form id="checkout-form" class="checkout-form" novalidate>
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span>01</span>
+                        <div>
+                            <h2>Contact Information</h2>
+                            <p>Enter your personal information.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="full-name">Full Name *</label>
+                            <input
+                                type="text"
+                                id="full-name"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="01XXXXXXXXX"
+                                required
+                            >
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span>02</span>
+                        <div>
+                            <h2>Delivery Address</h2>
+                            <p>Where should we deliver your order?</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="address">Street Address *</label>
+                            <input
+                                type="text"
+                                id="address"
+                                name="address"
+                                placeholder="Street, building, apartment"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Your city"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="postal-code">Postal Code</label>
+                            <input
+                                type="text"
+                                id="postal-code"
+                                name="postalCode"
+                                placeholder="Postal code"
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="notes">Order Notes (Optional)</label>
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                rows="4"
+                                placeholder="Add any special delivery instructions..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section class="form-section">
+
+                    <div class="section-heading">
+                        <span>03</span>
+                        <div>
+                            <h2>Payment Method</h2>
+                            <p>Choose how you would like to pay.</p>
+                        </div>
+                    </div>
+
+                    <div class="payment-methods">
+
+                        <label class="payment-card">
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="cash"
+                                checked
+                            >
+
+                            <span class="radio-circle"></span>
+
+                            <span class="payment-info">
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay when your order arrives.</small>
+                            </span>
+
+                            <span class="payment-icon">💵</span>
+                        </label>
+
+
+                        <label class="payment-card">
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="card"
+                            >
+
+                            <span class="radio-circle"></span>
+
+                            <span class="payment-info">
+                                <strong>Credit / Debit Card</strong>
+                                <small>Pay using your bank card.</small>
+                            </span>
+
+                            <span class="payment-icon">💳</span>
+                        </label>
+
+                    </div>
+
+                    <div class="card-details" hidden>
+
+                        <h3>Card Information</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label for="card-name">Cardholder Name</label>
+                                <input
+                                    type="text"
+                                    id="card-name"
+                                    name="cardName"
+                                    placeholder="Name on card"
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="card-number">Card Number</label>
+                                <input
+                                    type="text"
+                                    id="card-number"
+                                    name="cardNumber"
+                                    placeholder="1234 5678 9012 3456"
+                                    maxlength="19"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input
+                                    type="text"
+                                    id="expiry"
+                                    name="expiry"
+                                    placeholder="MM/YY"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input
+                                    type="password"
+                                    id="cvv"
+                                    name="cvv"
+                                    placeholder="123"
+                                    maxlength="4"
+                                >
+                            </div>
+
+                        </div>
+
+                        <p class="demo-notice">
+                            This is a front-end demonstration only.
+                            Do not enter real payment card information.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <div class="terms">
+                    <label>
+                        <input type="checkbox" id="checkout-terms" name="terms" required>
+                        <span>
+                            I confirm that my information is correct.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="form-buttons">
+                    <a href="cart.html" class="back-button">
+                        ← Back to Cart
+                    </a>
+
+                    <button type="submit" class="place-order-button">
+                        Place Order →
+                    </button>
+                </div>
+                <p id="checkout-message" class="checkout-message" role="alert" aria-live="polite"></p>
+
+            </form>
+
+
+            <aside class="order-summary">
+
+                <div class="summary-heading">
+                    <p class="eyebrow">YOUR PURCHASE</p>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <div id="checkout-products"></div>
+                <p id="checkout-empty-message" class="checkout-message" hidden>
+                    Your cart is empty. Add products before checking out.
+                </p>
+
+
+                <div class="summary-calculation">
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="checkout-subtotal">$0.00</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <strong id="checkout-shipping" class="free-shipping">$0.00</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Tax (5%)</span>
+                        <strong id="checkout-tax">$0.00</strong>
+                    </div>
+
+                    <div class="summary-row" id="checkout-discount-row" hidden>
+                        <span>Discount</span>
+                        <strong id="checkout-discount">-$0.00</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong id="checkout-total">$0.00</strong>
+                    </div>
+
+                </div>
+
+                <div class="summary-security">
+                    <span>🔒</span>
+                    <div>
+                        <strong>Secure Shopping</strong>
+                        <p>Your information is protected.</p>
+                    </div>
+                </div>
+
+                <a href="shop.html" class="continue-shopping">
+                    Continue Shopping
+                </a>
+
+            </aside>
+
+        </div>
+
+        <section id="checkout-success" class="checkout-success" hidden aria-live="polite">
+            <div class="success-icon">✓</div>
+            <p class="eyebrow">ORDER RECEIVED</p>
+            <h2>Thank you for shopping with ZANBAS!</h2>
+            <p>Your demo order has been placed successfully.</p>
+            <p>Order reference: <strong id="checkout-order-reference"></strong></p>
+            <a href="shop.html" class="continue-shopping">Continue Shopping</a>
+        </section>
+
+    </main>
+
+    <footer class="checkout-footer">
+        <p>© 2026 ZANBAS. All Rights Reserved.</p>
+        <p>Thank you for shopping with us.</p>
+    </footer>
+
+</body>
+</html>

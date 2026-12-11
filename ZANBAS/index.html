@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANBAS - Online Shopping</title>
+    <meta name="description" content="ZANBAS is your everyday online marketplace for electronics, watches, shoes and home & living products.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d6a23a%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <header class="header" id="home">
+        <nav class="navbar">
+            <a href="index.html" class="logo">ZANBAS</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" aria-label="Toggle theme">
+                    ☾
+                </button>
+                <a href="login.html" class="login-link">Login</a>
+                <a href="cart.html" class="cart-link">
+                    Cart (<span class="nav-cart-count">0</span>)
+                </a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="hero-subtitle">WELCOME TO ZANBAS</p>
+                <h1>
+                    Discover Your Perfect Products
+                    <br>
+                    Shop Smart, Live Better
+                </h1>
+                <p>
+                    Explore a wide collection of quality products,
+                    amazing deals and unforgettable shopping experiences.
+                </p>
+                <a href="shop.html" class="primary-button">
+                    Shop Now
+                </a>
+            </div>
+            <a href="#about" class="scroll-down">⌄</a>
+        </section>
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <div class="about-experience">
+                    <h2>10K+</h2>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="about-heading">
+                    <span class="section-label">ABOUT US</span>
+                    <h2>
+                        Who We Are: Making
+                        Shopping Easier,
+                        Better And More
+                        Enjoyable
+                    </h2>
+                </div>
+                <div class="about-text">
+                    <p>
+                        At ZANBAS, we believe that everyone deserves
+                        a simple and enjoyable shopping experience.
+                        Our goal is to bring together quality products,
+                        great prices and trusted services in one place.
+                    </p>
+                    <p>
+                        From everyday essentials to your favorite
+                        products, we make online shopping easy,
+                        convenient and reliable.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section class="categories-section" id="categories">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800" alt="Wireless Headphones">
+                <h3>Electronics</h3>
+                <a href="shop.html?category=electronics#products">Shop Now</a>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=800"
+                    alt="Modern Home Furniture">
+                <h3>Home & Living</h3>
+                <a href="shop.html?category=home-living#products">Shop Now</a>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800" alt="Luxury Wrist Watch">
+                <h3>Watches</h3>
+                <a href="shop.html?category=watches#products">Shop Now</a>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800" alt="Sports Sneakers">
+                <h3>Shoes</h3>
+                <a href="shop.html?category=shoes#products">Shop Now</a>
+            </div>
+        </section>
+        <section class="services-section">
+            <div class="services-heading">
+                <span class="section-label">OUR SERVICES</span>
+                <h2>
+                    Experience Quality,
+                    Convenience And Care
+                </h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-icon">🚚</span>
+                    <h3>Fast Delivery</h3>
+                    <p>
+                        Get your favorite products delivered
+                        quickly and safely to your doorstep.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🔒</span>
+                    <h3>Secure Payment</h3>
+                    <p>
+                        Enjoy safe and protected payment
+                        options for every order.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">↩</span>
+                    <h3>Easy Returns</h3>
+                    <p>
+                        Return your products easily with
+                        our simple return process.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🎧</span>
+                    <h3>Customer Support</h3>
+                    <p>
+                        Our support team is always ready
+                        to help you with your questions.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">✓</span>
+                    <h3>Quality Products</h3>
+                    <p>
+                        Discover carefully selected products
+                        made to meet your expectations.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">%</span>
+                    <h3>Special Offers</h3>
+                    <p>
+                        Enjoy exclusive discounts and
+                        amazing deals throughout the year.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📦</span>
+                    <h3>Order Tracking</h3>
+                    <p>
+                        Follow your orders and stay updated
+                        until they reach your home.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🎁</span>
+                    <h3>Gift Cards</h3>
+                    <p>
+                        Share happiness with special
+                        gift cards for your loved ones.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">⭐</span>
+                    <h3>Best Prices</h3>
+                    <p>
+                        Find great products at competitive
+                        prices that fit your budget.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🛍</span>
+                    <h3>Easy Shopping</h3>
+                    <p>
+                        Browse and shop your favorite
+                        products with just a few clicks.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">📱</span>
+                    <h3>Online Shopping</h3>
+                    <p>
+                        Shop anytime and anywhere using
+                        your favorite devices.
+                    </p>
+                </div>
+
+
+                <div class="service-card">
+                    <span class="service-icon">💎</span>
+                    <h3>Trusted Service</h3>
+                    <p>
+                        Enjoy a reliable shopping experience
+                        with quality customer care.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="why-choose-section">
+
+            <div class="why-image">
+
+                <img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?w=1000" alt="Luxury Home Decor">
+
+            </div>
+
+
+            <div class="why-content">
+
+                <span class="section-label">WHY CHOOSE US</span>
+
+                <h2>
+                    Quality, Trust And
+                    Excellent Shopping Experience
+                </h2>
+
+
+                <div class="faq-list">
+
+                    <details>
+                        <summary>What products can I find here?</summary>
+                        <p>
+                            You can explore electronics, home products,
+                            fashion accessories and many more categories.
+                        </p>
+                    </details>
+
+
+                    <details>
+                        <summary>Are the payments secure?</summary>
+                        <p>
+                            Yes, we aim to provide secure and reliable
+                            payment options for all customers.
+                        </p>
+                    </details>
+
+
+                    <details>
+                        <summary>Can I return my order?</summary>
+                        <p>
+                            Yes, you can request a return according
+                            to our return policy.
+                        </p>
+                    </details>
+
+
+                    <details open>
+                        <summary>How can I place an order?</summary>
+                        <p>
+                            Browse our products, choose your favorite
+                            items, add them to your cart and complete
+                            the checkout process.
+                        </p>
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="testimonials-section">
+
+            <div class="testimonials-heading">
+
+                <span class="section-label">TESTIMONIALS</span>
+
+                <h2>What Our Customers Say</h2>
+
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="customer-info">
+                        <div class="customer-avatar">S</div>
+                        <div>
+                            <h3>Stephen</h3>
+                            <p>Verified Customer</p>
+                        </div>
+                        <span class="review-icon">G</span>
+                    </div>
+                    <div class="rating">
+                        ★★★★★
+                    </div>
+                    <p>
+                        The shopping experience was excellent.
+                        The products arrived on time and the quality
+                        was even better than expected.
+                    </p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="customer-info">
+                        <div class="customer-avatar">R</div>
+                        <div>
+                            <h3>Robert</h3>
+                            <p>Verified Customer</p>
+                        </div>
+                        <span class="review-icon">G</span>
+                    </div>
+                    <div class="rating">
+                        ★★★★★
+                    </div>
+                    <p>
+                        Great products, amazing prices and excellent
+                        customer service. I will definitely shop here again.
+                    </p>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </section>
+        <section class="featured-section">
+            <div class="featured-heading">
+                <span class="section-label">FEATURED COLLECTIONS</span>
+                <h2>Explore Our Popular Categories</h2>
+                <p>
+                    Discover our carefully selected collections
+                    and find everything you need in one place.
+                </p>
+            </div>
+            <div class="featured-slider">
+                <div class="featured-side-card">
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700" alt="Home Furniture">
+                    <h3>Home & Living</h3>
+                </div>
+                <div class="featured-main-card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=1200"
+                        alt="Laptop and Technology">
+                    <h2>Technology</h2>
+                    <a href="shop.html?category=electronics#products">Explore Collection</a>
+                </div>
+                <div class="featured-side-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Luxury Watch">
+                    <h3>Accessories</h3>
+                </div>
+            </div>
+        </section>
+        <section class="cta-section">
+            <div class="cta-content">
+
+                <p>
+                    Discover your favorite products and enjoy
+                    an exceptional shopping experience.
+                </p>
+                <a href="shop.html" class="cta-button">
+                    Start Shopping Today
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">
+                    ZANBAS
+                </a>
+                <p>
+                    Your everyday marketplace for quality products,
+                    great value and a smoother shopping experience.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="#categories">Browse Categories</a>
+                <a href="#home">Back to Top</a>
+            </div>
+            <div class="footer-links">
+                <h3>Customer Service</h3>
+                <a href="contact.html">Contact Us</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="about.html#faq">FAQs</a>
+                <a href="about.html#shipping">Shipping &amp; Returns</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Info</h3>
+                <p>☎ 0123456789</p>
+                <p>✉ zanbas@gmail.com</p>
+                <p>⌖ Alexandria, Egypt</p>
+                <p>Hours: Saturday - Thursday</p>
+                <p>9:00 AM - 6:00 PM</p>
+            </div>
+            <div class="footer-email">
+                <h3>Email Us</h3>
+                <p>support@zanbas.com</p>
+                <p>info@zanbas.com</p>
+                <p>
+                    We are happy to help with orders,
+                    products and general questions.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 ZANBAS. All Rights Reserved.
+            </p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

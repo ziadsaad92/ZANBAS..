@@ -1,0 +1,699 @@
+/* ==========================================================
+   ZANBAS SHOP PAGE
+   Uses the existing ZANBAS color variables and shared
+   navbar/footer styles from css/style.css.
+========================================================== */
+
+.market-shop {
+    --shop-bg: var(--background, #f7f7f7);
+    --shop-text: var(--text, #252525);
+    --shop-muted: var(--secondary-text, #777777);
+    --shop-gold: var(--gold, #d6a23a);
+    --shop-card: var(--card-background, #eeeeee);
+    --shop-border: var(--border, #dddddd);
+    background: var(--shop-bg);
+    color: var(--shop-text);
+    width: 100%;
+}
+
+.market-shop *,
+.market-shop *::before,
+.market-shop *::after {
+    box-sizing: border-box;
+}
+
+.market-shop a {
+    text-decoration: none;
+}
+
+/* Hero sits under the same transparent navbar style as Home */
+.market-shop .shop-hero {
+    min-height: 430px;
+    padding: 125px 20px 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    background:
+        linear-gradient(rgba(20, 20, 20, .62), rgba(20, 20, 20, .62)),
+        url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1800") center/cover no-repeat;
+}
+
+.market-shop .shop-hero-content {
+    max-width: 780px;
+}
+
+.market-shop .shop-eyebrow,
+.market-shop .shop-section-label {
+    display: inline-block;
+    color: var(--shop-gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.market-shop .shop-hero h1 {
+    color: #fff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    font-weight: 600;
+    margin: 0 0 17px;
+}
+
+.market-shop .shop-hero p {
+    color: rgba(255,255,255,.88);
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 610px;
+    margin: 0 auto 22px;
+}
+
+.market-shop .shop-breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    color: rgba(255,255,255,.8);
+    font-size: 11px;
+}
+
+.market-shop .shop-breadcrumb a {
+    color: var(--shop-gold);
+}
+
+/* Section headings */
+.market-shop .shop-categories,
+.market-shop .shop-products-section {
+    width: min(1280px, 90%);
+    margin: 0 auto;
+}
+
+.market-shop .shop-categories {
+    padding: 76px 0 42px;
+}
+
+.market-shop .shop-section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.market-shop .shop-section-heading h2,
+.market-shop .shop-products-heading h2,
+.market-shop .shop-newsletter h2 {
+    color: var(--shop-text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 1.15;
+    font-weight: 600;
+    margin: 0 0 10px;
+}
+
+.market-shop .shop-section-heading p,
+.market-shop .shop-products-heading p,
+.market-shop .shop-newsletter p {
+    color: var(--shop-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Four store categories */
+.market-shop .shop-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.market-shop .shop-category-card {
+    position: relative;
+    min-height: 235px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px;
+    color: #fff;
+    background: #292929;
+}
+
+.market-shop .shop-category-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .45s ease;
+}
+
+.market-shop .shop-category-card:hover img {
+    transform: scale(1.06);
+}
+
+.market-shop .category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 20%, rgba(0,0,0,.78));
+}
+
+.market-shop .shop-category-card h3,
+.market-shop .shop-category-card .category-arrow {
+    position: relative;
+    z-index: 1;
+}
+
+.market-shop .shop-category-card h3 {
+    color: #fff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    margin: 0 0 5px;
+}
+
+.market-shop .category-arrow {
+    color: #f1d59e;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+/* Products area */
+.market-shop .shop-products-section {
+    padding: 50px 0 90px;
+}
+
+.market-shop .shop-products-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.market-shop .shop-products-heading h2 {
+    margin-bottom: 8px;
+}
+
+.market-shop .shop-search {
+    width: min(320px, 100%);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 13px;
+    background: var(--shop-card);
+    border: 1px solid var(--shop-border);
+}
+
+.market-shop .search-symbol {
+    color: var(--shop-muted);
+    font-size: 23px;
+    line-height: 1;
+}
+
+.market-shop .shop-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--shop-text);
+    font: inherit;
+    font-size: 11px;
+}
+
+/* Sidebar + product grid */
+.market-shop .shop-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.market-shop .shop-sidebar {
+    padding: 22px 20px;
+    border: 1px solid var(--shop-border);
+    background: var(--shop-card);
+}
+
+.market-shop .sidebar-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--shop-border);
+}
+
+.market-shop .sidebar-title-row h3 {
+    color: var(--shop-text);
+    font-size: 18px;
+    margin: 0;
+}
+
+.market-shop .clear-filters {
+    border: 0;
+    background: transparent;
+    color: var(--shop-gold);
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.market-shop .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--shop-border);
+}
+
+.market-shop .filter-group-last {
+    border-bottom: 0;
+    padding-bottom: 2px;
+}
+
+.market-shop .filter-group h4 {
+    color: var(--shop-text);
+    font-size: 13px;
+    margin: 0 0 2px;
+}
+
+.market-shop .filter-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--shop-muted);
+    font-size: 11px;
+    cursor: pointer;
+    transition: color .18s ease, font-weight .18s ease;
+}
+
+.market-shop .filter-group label.is-selected {
+    color: var(--shop-gold);
+    font-weight: 600;
+}
+
+.market-shop .filter-group input {
+    accent-color: var(--shop-gold);
+    margin: 0;
+}
+
+.market-shop .filter-stars {
+    color: #d6a23a;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.market-shop .rating-copy {
+    margin-left: -4px;
+}
+
+/* Toolbar */
+.market-shop .products-toolbar {
+    min-height: 43px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.market-shop .products-toolbar p {
+    color: var(--shop-muted);
+    font-size: 11px;
+    margin: 0;
+}
+
+.market-shop .products-toolbar strong {
+    color: var(--shop-text);
+}
+
+.market-shop .sort-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--shop-muted);
+    font-size: 11px;
+}
+
+.market-shop .sort-control select {
+    max-width: 175px;
+    padding: 9px 10px;
+    border: 1px solid var(--shop-border);
+    background: var(--shop-card);
+    color: var(--shop-text);
+    font: inherit;
+    font-size: 11px;
+}
+
+/* Product cards */
+.market-shop .shop-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+}
+
+.market-shop .shop-product-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--shop-card);
+    border: 1px solid var(--shop-border);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.market-shop .shop-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(0,0,0,.08);
+}
+
+.market-shop .shop-product-image {
+    position: relative;
+    display: block;
+    height: 190px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.market-shop .shop-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.market-shop .shop-product-card:hover .shop-product-image img {
+    transform: scale(1.045);
+}
+
+.market-shop .product-tag {
+    position: absolute;
+    z-index: 2;
+    top: 11px;
+    left: 11px;
+    padding: 6px 8px;
+    color: #fff;
+    background: var(--shop-gold);
+    font-size: 8px;
+    letter-spacing: .8px;
+}
+
+.market-shop .product-wishlist {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    color: #252525;
+    background: rgba(255,255,255,.95);
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.market-shop .shop-product-info {
+    padding: 15px 13px 13px;
+}
+
+.market-shop .product-type {
+    color: var(--shop-muted);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+.market-shop .shop-product-info h3 {
+    color: var(--shop-text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 7px 0;
+}
+
+.market-shop .product-rating {
+    margin-bottom: 13px;
+    color: #d6a23a;
+    font-size: 11px;
+}
+
+.market-shop .product-rating small {
+    color: var(--shop-muted);
+    font-size: 9px;
+}
+
+.market-shop .product-card-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--shop-border);
+}
+
+.market-shop .product-card-bottom strong {
+    color: var(--shop-text);
+    font-size: 14px;
+}
+
+.market-shop .add-to-cart {
+    width: 100%;
+    min-height: 35px;
+    border: 0;
+    color: #fff;
+    background: #252525;
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.market-shop .add-to-cart:hover {
+    background: var(--shop-gold);
+}
+
+/* Newsletter */
+.market-shop .shop-newsletter {
+    padding: 65px 20px;
+    text-align: center;
+    background: var(--shop-card);
+}
+
+.market-shop .shop-newsletter h2 {
+    margin-bottom: 12px;
+}
+
+.market-shop .shop-newsletter p {
+    max-width: 560px;
+    margin: 0 auto 22px;
+}
+
+.market-shop .shop-newsletter-form {
+    display: flex;
+    width: min(460px, 100%);
+    min-height: 45px;
+    margin: 0 auto;
+}
+
+.market-shop .shop-newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 13px;
+    border: 1px solid var(--shop-border);
+    outline: 0;
+    background: var(--shop-bg);
+    color: var(--shop-text);
+    font: inherit;
+    font-size: 11px;
+}
+
+.market-shop .shop-newsletter-form input.invalid {
+    border-color: #c65d54;
+}
+
+.market-shop .shop-newsletter-form input:focus {
+    border-color: var(--shop-gold);
+}
+
+.market-shop .shop-newsletter-form button {
+    padding: 0 20px;
+    border: 0;
+    color: #fff;
+    background: #252525;
+    font: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.market-shop .shop-newsletter-form button:hover,
+.market-shop .shop-newsletter-form button:focus-visible {
+    background: var(--shop-gold);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, .14);
+}
+
+.market-shop .shop-newsletter-form button:hover {
+    transform: translateY(-1px);
+}
+
+.market-shop .shop-newsletter-form button:active {
+    transform: translateY(0);
+}
+
+.market-shop .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Shared header active state */
+.header .nav-links .shop-active {
+    color: var(--gold, #d6a23a);
+}
+
+/* Responsive */
+@media (max-width: 1050px) {
+    .market-shop .shop-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .market-shop .shop-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .market-shop .shop-category-card {
+        min-height: 205px;
+    }
+}
+
+@media (max-width: 760px) {
+    .market-shop .shop-hero {
+        min-height: 370px;
+        padding-top: 115px;
+    }
+
+    .market-shop .shop-categories,
+    .market-shop .shop-products-section {
+        width: 92%;
+    }
+
+    .market-shop .shop-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .market-shop .shop-category-card {
+        min-height: 180px;
+        padding: 15px;
+    }
+
+    .market-shop .shop-products-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .market-shop .shop-search {
+        width: 100%;
+    }
+
+    .market-shop .shop-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .market-shop .shop-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 18px;
+    }
+
+    .market-shop .sidebar-title-row {
+        grid-column: 1 / -1;
+    }
+
+    .market-shop .filter-group {
+        border-bottom: 1px solid var(--shop-border);
+    }
+}
+
+@media (max-width: 480px) {
+    .market-shop .shop-hero {
+        min-height: 340px;
+        padding: 110px 18px 45px;
+    }
+
+    .market-shop .shop-hero p {
+        font-size: 11px;
+    }
+
+    .market-shop .shop-category-card {
+        min-height: 150px;
+    }
+
+    .market-shop .shop-category-card h3 {
+        font-size: 21px;
+    }
+
+    .market-shop .shop-products-section {
+        padding-top: 35px;
+        padding-bottom: 60px;
+    }
+
+    .market-shop .shop-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .market-shop .sidebar-title-row {
+        grid-column: auto;
+    }
+
+    .market-shop .products-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .market-shop .shop-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 9px;
+    }
+
+    .market-shop .shop-product-image {
+        height: 140px;
+    }
+
+    .market-shop .shop-product-info {
+        padding: 11px 9px;
+    }
+
+    .market-shop .shop-product-info h3 {
+        font-size: 16px;
+    }
+
+    .market-shop .shop-newsletter-form button {
+        padding: 0 12px;
+    }
+}
+
+/* Respect dark mode variables already defined by the main project */
+[data-theme="dark"] .market-shop {
+    color: var(--text, #f5f5f5);
+}
+
+
+/* Collection navigation and filtered product states */
+.market-shop .shop-category-card {
+    cursor: pointer;
+}
+.market-shop .shop-category-card:hover {
+    transform: translateY(-4px);
+}
+.market-shop .shop-product-card[hidden] {
+    display: none !important;
+}
+.header .nav-links .shop-active {
+    color: var(--gold);
+}

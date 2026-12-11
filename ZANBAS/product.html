@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANBAS - Product Details</title>
+    <meta name="description" content="View product details, specifications and related items at ZANBAS.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d6a23a%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+    <script src="js/script.js" defer></script>
+    <script src="js/products.js" defer></script>
+    <script src="js/product.js" defer></script>
+</head>
+
+<body>
+    <header class="header" id="home">
+        <nav class="navbar">
+            <a href="index.html" class="logo">ZANBAS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="page-active">Shop</a></li>
+                <li><a href="index.html#categories">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button type="button" id="theme-toggle" aria-label="Toggle theme">☾</button>
+                <a href="login.html" class="login-link">Login</a>
+                <a href="cart.html" class="cart-link">Cart (<span class="nav-cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pd-page">
+        <section class="pd-hero">
+            <div class="pd-hero-inner">
+                <p class="pd-crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a id="pd-crumb-category" href="shop.html">Category</a> / <span id="pd-crumb-name">Product</span></p>
+                <h1 id="pd-hero-title">Product Details</h1>
+            </div>
+        </section>
+
+        <section class="pd-section" id="product-root" aria-live="polite">
+            <p class="pd-loading">Loading product…</p>
+        </section>
+
+        <section class="pd-section pd-related" id="pd-related">
+            <div class="pd-related-heading">
+                <span class="pd-eyebrow">YOU MAY ALSO LIKE</span>
+                <h2>Related Products</h2>
+            </div>
+            <div class="pd-related-grid"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    ZANBAS
+                </a>
+
+                <p>
+                    Your everyday marketplace for quality products,
+                    great value and a smoother shopping experience.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="index.html#categories">Browse Categories</a>
+                <a href="#home">Back to Top</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Customer Service</h3>
+
+                <a href="contact.html">Contact Us</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="about.html#faq">FAQs</a>
+                <a href="about.html#shipping">Shipping &amp; Returns</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Contact Info</h3>
+
+                <p>☎ 0123456789</p>
+                <p>✉ zanbas@gmail.com</p>
+                <p>⌖ Alexandria, Egypt</p>
+                <p>Hours: Saturday - Thursday</p>
+                <p>9:00 AM - 6:00 PM</p>
+
+            </div>
+
+
+            <div class="footer-email">
+
+                <h3>Email Us</h3>
+
+                <p>support@zanbas.com</p>
+                <p>info@zanbas.com</p>
+
+                <p>
+                    We are happy to help with orders,
+                    products and general questions.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 ZANBAS. All Rights Reserved.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

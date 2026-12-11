@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZANBAS - Contact Us</title>
+    <meta name="description" content="Get in touch with the ZANBAS team for help with orders, products and general questions.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23d6a23a%27/%3E%3Ctext x=%2750%27 y=%2772%27 font-size=%2770%27 font-family=%27serif%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <script src="js/script.js" defer></script>
+    <script src="js/contact.js" defer></script>
+</head>
+
+<body>
+
+
+    <main class="contact-page">
+
+        <section class="contact-hero">
+            <div class="contact-hero-content">
+                <p class="contact-subtitle">WE'RE HERE TO HELP</p>
+                <h1>Have A Question? <br>Let's Talk, We're Listening</h1>
+                <p class="contact-hero-text">Reach out about orders, products or your account and our friendly team will
+                    get back to you within 24 hours.</p>
+                <a href="#contact-form" class="contact-hero-button">Send A Message</a>
+            </div>
+            <a href="#contact-form" class="contact-scroll" aria-label="Scroll down">v</a>
+        </section>
+
+        <section class="contact-cards">
+            <div class="info-card"><span class="info-icon">☎</span>
+                <h3>Call Us</h3>
+                <p>0123456789</p><small>Saturday - Thursday, 9 AM - 6 PM</small>
+            </div>
+            <div class="info-card"><span class="info-icon">✉</span>
+                <h3>Email Us</h3>
+                <p>support@zanbas.com</p><small>We reply within 24 hours</small>
+            </div>
+            <div class="info-card"><span class="info-icon">⌖</span>
+                <h3>Visit Us</h3>
+                <p>Alexandria, Egypt</p><small>Main store &amp; pickup point</small>
+            </div>
+        </section>
+
+        <section class="contact-main">
+            <div class="contact-form-box">
+                <span class="section-label">SEND A MESSAGE</span>
+                <h2>We'd love to hear from you</h2>
+
+                <form id="contact-form" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="c-name">Full Name</label>
+                            <input type="text" id="c-name" placeholder="Your name">
+                            <small class="error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="c-email">Email Address</label>
+                            <input type="email" id="c-email" placeholder="you@gmail.com">
+                            <small class="error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="c-phone">Phone (optional)</label>
+                            <input type="tel" id="c-phone" placeholder="0123456789">
+                            <small class="error"></small>
+                        </div>
+                        <div class="field">
+                            <label for="c-topic">Topic</label>
+                            <select id="c-topic">
+                                <option value="">Choose a topic</option>
+                                <option>Order &amp; delivery</option>
+                                <option>Returns &amp; refunds</option>
+                                <option>Product question</option>
+                                <option>Account help</option>
+                                <option>Other</option>
+                            </select>
+                            <small class="error"></small>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="c-message">Message</label>
+                        <textarea id="c-message" rows="6" maxlength="500" placeholder="How can we help you?"></textarea>
+                        <div class="field-foot"><small class="error"></small><small class="counter"><span
+                                    id="char-count">0</span>/500</small></div>
+                    </div>
+
+                    <button type="submit" class="contact-submit">Send Message</button>
+                    <p class="form-message" role="status"></p>
+                </form>
+            </div>
+
+            <aside class="contact-side">
+                <div class="map-box">
+                    <iframe title="ZANBAS location in Alexandria" loading="lazy"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=29.85%2C31.15%2C30.05%2C31.28&amp;layer=mapnik"></iframe>
+                </div>
+
+                <div class="hours-box">
+                    <h3>Opening Hours</h3>
+                    <ul>
+                        <li><span>Saturday - Wednesday</span><b>9:00 AM - 6:00 PM</b></li>
+                        <li><span>Thursday</span><b>9:00 AM - 4:00 PM</b></li>
+                        <li><span>Friday</span><b>Closed</b></li>
+                    </ul>
+                </div>
+            </aside>
+        </section>
+
+        <section class="contact-faq">
+            <span class="section-label">QUICK ANSWERS</span>
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>How long does delivery take?</summary>
+                    <p>Orders inside Alexandria arrive in 1-2 working days. Other governorates take 3-5 working days.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I return a product?</summary>
+                    <p>Yes. You can return unused items within 14 days of delivery for a refund or an exchange.</p>
+                </details>
+                <details>
+                    <summary>How can I track my order?</summary>
+                    <p>Login to your account and open My Orders, or contact us with your order number.</p>
+                </details>
+            </div>
+        </section>
+
+    </main>
